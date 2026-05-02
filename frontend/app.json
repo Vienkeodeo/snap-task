@@ -1,0 +1,64 @@
+{
+  "expo": {
+    "name": "SnapTask AI",
+    "slug": "sntask-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "sntask",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.sntask.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "SnapTask cần quyền camera để chụp ảnh và phân tích nội dung.",
+        "NSPhotoLibraryUsageDescription": "SnapTask cần quyền truy cập ảnh để phân tích nội dung.",
+        "NSCalendarsUsageDescription": "SnapTask cần quyền truy cập lịch để tạo sự kiện từ ảnh."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.sntask.app",
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "READ_CALENDAR",
+        "WRITE_CALENDAR"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "SnapTask cần quyền truy cập ảnh để phân tích nội dung.",
+          "cameraPermission": "SnapTask cần quyền camera để chụp ảnh."
+        }
+      ],
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "SnapTask cần quyền truy cập lịch để tạo sự kiện."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
